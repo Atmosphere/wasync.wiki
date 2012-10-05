@@ -49,16 +49,16 @@ Supported options:
     .encoder(JacksonEncoder.class)
     .decoder(JacksonDecoder.class);
 
-   AtmosphereClient client = AtmosphereClientFactory.**newClient**(b.build());
-   client.**send**(data).
+   AtmosphereClient client = AtmosphereClientFactory.newClient(b.build());
+   client.send(data).
    
-    .**on**("message",new CallBack<Data>() {
+    .on("message",new CallBack<Data>() {
             @Override
             public void on(MessageEvent<Data> m) { ... }})
-    .**on**("close", new CloseCallback() {
+    .on("close", new CloseCallback() {
             @Override
             public void on(CloseEvent e) {...}})
-    .**on**("reconnect", new ReconnectCallBack() {
+    .on("reconnect", new ReconnectCallBack() {
             @Override
             public void on(ReconnectEvent e) {...}}
     );
