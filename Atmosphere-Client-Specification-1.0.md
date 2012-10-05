@@ -35,6 +35,8 @@ Callbacks will be available for
 * customizable events
 The API could be build around the current [OnMessage](https://github.com/Atmosphere/atmosphere/blob/master/modules/cpr/src/main/java/org/atmosphere/handler/OnMessage.java#L68) API. The idea is to be able to write callback/AtmosphereHandler that can be used on both client and server side.
 
+### Broadcaster
+Broadcasters will works the same way they work on the server side, achieving the same goal.
 
 ### Options
 Supported options:
