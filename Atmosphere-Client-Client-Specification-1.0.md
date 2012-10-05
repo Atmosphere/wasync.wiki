@@ -8,12 +8,12 @@ Developed under the Atmosphere's umbrella, the client library should also works 
 
 ## Transports supported
 The following transports will be supported. 
-    * WebSockets
-    * Server Side Events
-    * Long-Polling
-    * JSONP
-    * Http Streaming
-    * Normal HTTP
+* WebSockets
+* Server Side Events
+* Long-Polling
+* JSONP
+* Http Streaming
+* Normal HTTP
 
 ### Response's Decoder
 The client will support the concepts of decoder, which will allow an application to write callback that gets invoked with a decoded response. The Callback API will then be invoked using a decoded response.
@@ -24,15 +24,17 @@ The client will support the concepts of encoder, which will allow an application
 ### Request/Response Interceptor
 The client will support the concept of AtmosphereInterceptor, e.g you can intercept/filter the request's message before they get delivered to encoders and then sent to the remove server. You can also intercept/filter response's messages before they are delivered to decoders and callback.
 
-### Callback (or Handler)
+### AtmosphereHandler/Callback (or Handler)
 Callbacks will be available for
-   * receiving message
-   * transport failure events
-   * open events
-   * close events
-   * connection errors events
-   * reconnect events
-   * customizable events
+* receiving message
+* transport failure events
+* open events
+* close events
+* connection errors events
+* reconnect events
+* customizable events
+The API could be build around the current [OnMessage](https://github.com/Atmosphere/atmosphere/blob/master/modules/cpr/src/main/java/org/atmosphere/handler/OnMessage.java#L68) API. The idea is to be able to write callback/AtmosphereHandler that can be used on both client and server side.
+
 
 ### Options
 Supported options:
@@ -108,4 +110,3 @@ public class RequestFilter implements RequestFilter {
     }
 }
 ```
-
