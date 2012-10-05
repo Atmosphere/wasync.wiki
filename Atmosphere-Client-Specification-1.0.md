@@ -23,7 +23,7 @@ The client will support the concepts of encoder, which will allow an application
 ### Request/Response Interceptor
 The client will support the concept of AtmosphereInterceptor, e.g you can intercept/filter the request's message before they get delivered to encoders and then sent to the remove server. You can also intercept/filter response's messages before they are delivered to decoders and callback.
 
-NEEDS DECISION: Completely new Filter API (like the one in AHC) or AtmosphereInterceptor
+**NEEDS DECISION**: Completely new Filter API (like the one in AHC) or AtmosphereInterceptor
 
 ### AtmosphereHandler/Callback (or Handler)
 Callbacks will be available for
@@ -36,7 +36,7 @@ Callbacks will be available for
 * customizable events
 The API could be build around the current [OnMessage](https://github.com/Atmosphere/atmosphere/blob/master/modules/cpr/src/main/java/org/atmosphere/handler/OnMessage.java#L68) API. The idea is to be able to write callback/AtmosphereHandler that can be used on both client and server side.
 
-NEEDS DECISION: Completely new Callback API or AtmosphereHandler
+**NEEDS DECISION:** Completely new Callback API or AtmosphereHandler
 
 ### Broadcaster
 Broadcasters will works the same way they work on the server side, achieving the same goal.
