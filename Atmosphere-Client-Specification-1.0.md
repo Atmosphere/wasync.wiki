@@ -1,6 +1,5 @@
 # Goal
-Create a WebSocket/HTTP Client which support the same set of functionality than atmosphere.js. For example, transport fallback should be supported. The API will be asynchronous and will support callbacks and Future.
-
+Create a WebSocket/HTTP Client which support the same set of functionality than atmosphere.js. For example, transport fallback should be supported. The API will be asynchronous and will support callbacks and Future. The API will build on top of the [AHC library](https://github.com/sonatype/async-http-client)
 # Functionality
 
 ## Extensions
@@ -23,6 +22,8 @@ The client will support the concepts of encoder, which will allow an application
 
 ### Request/Response Interceptor
 The client will support the concept of AtmosphereInterceptor, e.g you can intercept/filter the request's message before they get delivered to encoders and then sent to the remove server. You can also intercept/filter response's messages before they are delivered to decoders and callback.
+
+NEEDS DECISION: Completely new Filter API (like the one in AHC) or AtmosphereInterceptor
 
 ### AtmosphereHandler/Callback (or Handler)
 Callbacks will be available for
