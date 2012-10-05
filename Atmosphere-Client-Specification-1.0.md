@@ -48,7 +48,7 @@ Supported options:
     * etc (probably expose all AHC options?)
 
 ### Code Sample
-## Basic request
+#### Basic request
 ```java
    Options b = AtmosphereClient.options();
    b.transport("ws")
@@ -72,7 +72,7 @@ Supported options:
             public void on(ReconnectEvent e) {...}}
     );
 ```
-Encoder
+#### Encoder
 ```java
 @Encoder
 public class JacksonEncoder implements Encoder<Data> {
@@ -83,7 +83,7 @@ public class JacksonEncoder implements Encoder<Data> {
      }
 }
 ```
-Decoder
+#### Decoder
 ```java
 @Decoder
 public class JacksonDecoder implements Decoder<Data> {
