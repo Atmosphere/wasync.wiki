@@ -93,7 +93,7 @@ public class JacksonDecoder implements Decoder<Data> {
      }
 }
 ```
-AtmosphereInterceptor
+#### AtmosphereInterceptor
 ```java
 @AtmosphereInterceptor
 public class ClientAtmosphereInterceptor implements AtmosphereInterceptor {
