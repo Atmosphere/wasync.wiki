@@ -50,8 +50,7 @@ Supported options:
     .decoder(JacksonDecoder.class);
 
    AtmosphereClient client = AtmosphereClientFactory.newClient(b.build());
-   client.send(data).
-   
+   client.send(data)   
     .on("message",new CallBack<Data>() {
             @Override
             public void on(MessageEvent<Data> m) { ... }})
@@ -63,8 +62,5 @@ Supported options:
             public void on(ReconnectEvent e) {...}}
     );
 ```
-    
-
-
-```
+   
 
