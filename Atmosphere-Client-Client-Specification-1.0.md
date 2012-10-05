@@ -1,0 +1,70 @@
+# Goal
+Create a WebSocket/HTTP Client which support the same set of functionality than atmosphere.js. For example, transport fallback should be supported. The API will be asynchronous and will support callbacks and Future.
+
+### Functionality
+
+## Transports supported
+The following transports will be supported. 
+    * WebSockets
+    * Server Side Events
+    * Long-Polling
+    * JSONP
+    * Http Streaming
+    * Normal HTTP
+
+### Response's Decoder
+The client will support the concepts of decoder, which will allow an application to write callback that gets invoked with a decoded response. The Callback API will then be invoked using a decoded response.
+
+### Request's Encoder
+The client will support the concepts of encoder, which will allow an application to encode message before the get send. 
+
+### Request/Response Filter
+The client will support the concept of Filter, e.g you can filter the request's message before they get delivered to encoder and then send. You can also filter response's messages before they are delivered to decoder and callback.
+
+### Callback (or Handler)
+Callbacks will be available for
+   * receiving message
+   * transport failure events
+   * open events
+   * close events
+   * connection errors events
+   * reconnect events
+   * customizable events
+
+### Options
+Supported options:
+    * various timeout: connect, request duration, response time, etc.
+    * list of transport to use (start with the first one, try the second in case of failure)
+    * etc (probably expose all AHC options?)
+
+### Code Sample
+## Basic request
+```java
+   Options b = AtmosphereClient.options();
+   b.transport("ws")
+    .fallbackTransport("sse")
+    .fallbackTransport("long-polling)
+    .url("http://somewhere.com")
+    .method("POST")
+    .encoder(JacksonEncoder.class)
+    .decoder(JacksonDecoder.class);
+
+   AtmosphereClient client = AtmosphereClientFactory.**newClient**(b.build());
+   client.**send**(data).
+   
+    .**on**("message",new CallBack<Data>() {
+            @Override
+            public void on(MessageEvent<Data> m) { ... }})
+    .**on**("close", new CloseCallback() {
+            @Override
+            public void on(CloseEvent e) {...}})
+    .**on**("reconnect", new ReconnectCallBack() {
+            @Override
+            public void on(ReconnectEvent e) {...}}
+    );
+```
+    
+
+
+```
+
