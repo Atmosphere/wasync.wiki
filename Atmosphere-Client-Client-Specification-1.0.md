@@ -55,7 +55,7 @@ Supported options:
     .decoder(JacksonDecoder.class);
 
    AtmosphereClient client = AtmosphereClientFactory.newClient(b.build());
-   client.send(data)   
+   Future<AtmosphereResource> f = client.send(data)   
     .on("message",new CallBack<Data>() {
             @Override
             public void on(MessageEvent<Data> m) { ... }})
@@ -88,25 +88,15 @@ public class JacksonDecoder implements Decoder<Data> {
      }
 }
 ```
-RequestFilter
+AtmosphereInterceptor
 ```java
-@RequestFilter
-public class RequestFilter implements RequestFilter {
+@AtmosphereInterceptor
+public class ClientAtmosphereInterceptor implements AtmosphereInterceptor {
 
-    public FilterAction filter(AtmosphereRequest r, FilterContext c) {
+    public Action intercept(AtmosphereResource r) {
         // Do something, add headers, query string etc.
-        return FilterAction.CONTINUE;
+        return Action.CONTINUE;
     }
 }
 ```
-ResponseFilter
-```java
-@RequestFilter
-public class RequestFilter implements RequestFilter {
-
-    public FilterAction filter(AtmosphereResponse r, FilterContext c) {
-        // Do something, change body, add response's headers etc.
-        return FilterAction.CONTINUE;
-    }
-}
 ```
