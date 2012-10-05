@@ -21,8 +21,8 @@ The client will support the concepts of decoder, which will allow an application
 ### Request's Encoder
 The client will support the concepts of encoder, which will allow an application to encode message before the get send. 
 
-### Request/Response Filter
-The client will support the concept of Filter, e.g you can filter the request's message before they get delivered to encoder and then send. You can also filter response's messages before they are delivered to decoder and callback.
+### Request/Response Interceptor
+The client will support the concept of AtmosphereInterceptor, e.g you can intercept/filter the request's message before they get delivered to encoders and then sent to the remove server. You can also intercept/filter response's messages before they are delivered to decoders and callback.
 
 ### Callback (or Handler)
 Callbacks will be available for
@@ -65,5 +65,47 @@ Supported options:
             public void on(ReconnectEvent e) {...}}
     );
 ```
-   
+Encoder
+```java
+@Encoder
+public class JacksonEncoder implements Encoder<Data> {
+     final ObjectMapper mapper = new ObjectMapper();
+     // Data is from the request's body
+     public byte[] encode(Data data) {
+         return mapper.writeValueAsBytes(data);
+     }
+}
+```
+Decoder
+```java
+@Decoder
+public class JacksonDecoder implements Decoder<Data> {
+     final ObjectMapper mapper = new ObjectMapper();
+     public Data decode(byte[] responseBody) {
+         return mapper.readValue(responseBody, Data.class);
+     }
+}
+```
+RequestFilter
+```java
+@RequestFilter
+public class RequestFilter implements RequestFilter {
+
+    public FilterAction filter(AtmosphereRequest r, FilterContext c) {
+        // Do something, add headers, query string etc.
+        return FilterAction.CONTINUE;
+    }
+}
+```
+ResponseFilter
+```java
+@RequestFilter
+public class RequestFilter implements RequestFilter {
+
+    public FilterAction filter(AtmosphereResponse r, FilterContext c) {
+        // Do something, change body, add response's headers etc.
+        return FilterAction.CONTINUE;
+    }
+}
+```
 
