@@ -21,7 +21,7 @@ The client will support the concepts of decoder, which will allow an application
 The client will support the concepts of encoder, which will allow an application to encode message before the get send. 
 
 ### Request/Response Interceptor
-The client will support the concept of AtmosphereInterceptor, e.g you can intercept/filter the request's message before they get delivered to encoders and then sent to the remove server. You can also intercept/filter response's messages before they are delivered to decoders and callback.
+The client will support the concept of AtmosphereInterceptor, e.g you can intercept/filter the request's message before they get delivered to encoders and then sent to the remote server. You can also intercept/filter response's messages before they are delivered to decoders and callback.
 
 **NEEDS DECISION**: Completely new Filter API (like the one in AHC) or AtmosphereInterceptor
 
@@ -39,7 +39,7 @@ The API could be build around the current [OnMessage](https://github.com/Atmosph
 **NEEDS DECISION:** Completely new Callback API or AtmosphereHandler
 
 ### Broadcaster
-Broadcasters will works the same way they work on the server side, achieving the same goal.
+Broadcasters will work the same way they work on the server side, achieving the same goal.
 
 ### Options
 Supported options:
@@ -53,7 +53,7 @@ Supported options:
    Options b = AtmosphereClient.options();
    b.transport("ws")
     .fallbackTransport("sse")
-    .fallbackTransport("long-polling)
+    .fallbackTransport("long-polling")
     .url("http://somewhere.com")
     .method("POST")
     .encoder(JacksonEncoder.class)
