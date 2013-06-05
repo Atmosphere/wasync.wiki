@@ -324,7 +324,7 @@ You can also send multiple messages by doing:
 ```java
 socket.fire(new Message("Hello").fire(new Messsage("World");
 ```
-### Chat example. 
+### Putting all together: a Chat Client
 The code below demonstrates how to write a Chat application using the Atmosphere Framework. For the server side component, see the [sample]()
 ```java
        AtmosphereClient client = ClientFactory.getDefault().newClient(AtmosphereClient.class);
