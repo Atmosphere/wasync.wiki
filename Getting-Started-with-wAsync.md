@@ -287,7 +287,6 @@ socket.on(Event.MESSAGE, new Function<String>() {
 ```
 If a Decoder has been defined for a Function's Type:
 ```java
-
 Request request = client.newRequestBuilder()
         .method(Request.METHOD.GET)
         .uri("http://127.0.0.1:8080")
