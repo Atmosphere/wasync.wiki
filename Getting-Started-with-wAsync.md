@@ -220,7 +220,7 @@ RequestBuilder request = client.newRequestBuilder()
         .transport(Request.TRANSPORT.WEBSOCKET);
 
 final Socket socket = client.create();
-socket.on(Event.OPEN.name(), new Function<ConnectionOpen>() {
+socket.on(Event.OPEN, new Function<ConnectionOpen>() {
     @Override
     public void on(ConnectionOpen t) {
         // The Connection is opened
@@ -266,3 +266,141 @@ Socket socket = client.create(builder.build());
 ```
 [Top](#Top)
 #### Assigning Function to Socket
+Next step is to associate [Function]() with Event of String message. For example, to associate a Function with an Event, you just do:
+```java
+socket.on(Event.OPEN, new Function<ConnectionOpen>() {
+    @Override
+    public void on(ConnectionOpen t) {
+        // The Connection is opened
+        socket.fire("some message");
+    }
+});
+To associate Function with message
+```java
+socket.on(Event.MESSAGE, new Function<String>() {
+    @Override
+    public void on(String message t) {
+        ....
+    }
+});
+```
+If a Decoder has been defined for a Function's Type:
+```java
+
+Request request = client.newRequestBuilder()
+        .method(Request.METHOD.GET)
+        .uri("http://127.0.0.1:8080")
+        .decoder(new Decoder<String, Message>() {
+            @Override
+            public Message decode(Event e, String s) {
+                return new Message(s);
+            }
+        })
+
+socket.on(Event.MESSAGE, new Function<Message>() {
+    @Override
+    public void on(String message t) {
+        ....
+    }
+});
+```
+[Top](#Top)
+#### Opening a connection
+To open a connection to your server, you just need to pass the previsouly constructed [Request]()
+```java
+socket.open(request);
+``` 
+[Top](#Top)
+#### Sending message
+To send message
+```java
+socket.fire("message");
+```
+If you have defined Encoder, you can also send Object:
+```java
+socket.fire(new Message("Hello");
+```
+You can also send multiple messages by doing:
+```java
+socket.fire(new Message("Hello").fire(new Messsage("World");
+```
+### Chat example. 
+The code below demonstrates how to write a Chat application using the Atmosphere Framework. For the server side component, see the [sample]()
+```java
+       AtmosphereClient client = ClientFactory.getDefault().newClient(AtmosphereClient.class);
+
+        RequestBuilder request = client.newRequestBuilder()
+                .method(Request.METHOD.GET)
+                .uri("http//127.0.0.1/chat")
+                .trackMessageLength(true)
+                .encoder(new Encoder<Message, String>() {
+                    @Override
+                    public String encode(Message data) {
+                        try {
+                            return mapper.writeValueAsString(data);
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
+                    }
+                })
+                .decoder(new Decoder<String, Message>() {
+                    @Override
+                    public Message decode(Event type, String data) {
+
+                        data = data.trim();
+
+                        // Padding from Atmosphere, skip
+                        if (data.length() == 0) {
+                            return null;
+                        }
+
+                        if (type.equals(Event.MESSAGE)) {
+                            try {
+                                return mapper.readValue(data, Message.class);
+                            } catch (IOException e) {
+                                logger.debug("Invalid message {}", data);
+                                return null;
+                            }
+                        } else {
+                            return null;
+                        }
+                    }
+                })
+                .transport(Request.TRANSPORT.WEBSOCKET)
+                .transport(Request.TRANSPORT.SSE)
+                .transport(Request.TRANSPORT.LONG_POLLING);
+
+        Socket socket = client.create();
+        socket.on("message", new Function<Message>() {
+            @Override
+            public void on(Message t) {
+                Date d = new Date(t.getTime());
+                logger.info("Author {}: {}", t.getAuthor() + "@ " + d.getHours() + ":" + d.getMinutes(), t.getMessage());
+            }
+        }).on(new Function<Throwable>() {
+
+            @Override
+            public void on(Throwable t) {
+                t.printStackTrace();
+            }
+
+        }).on(Event.CLOSE.name(), new Function<String>() {
+            @Override
+            public void on(String t) {
+                logger.info("Connection closed");
+            }
+        }).open(request.build());
+
+        logger.info("Choose Name: ");
+        String name = null;
+        String a = "";
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        while (!(a.equals("quit"))) {
+            a = br.readLine();
+            if (name == null) {
+                name = a;
+            }
+            socket.fire(new Message(name, a));
+        }
+        socket.close();
+```
