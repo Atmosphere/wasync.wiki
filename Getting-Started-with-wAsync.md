@@ -101,11 +101,84 @@ requestBuilder.encoder(
 ```
 [Top](#Top)
 ##### Decoder
-When the library receives a message from a remote server, it is possible to decode the received message into another object. The resulting object will be used by the library to invoke it's associated [Function](). A Decoder is defined as:
+When the library receives a message from a remote server, it is possible to decode the received message into another object. The resulting object will be used by the library to invoke it's associated [Function](). A [Decoder]() is defined as:
 ```java
 public interface Decoder<U, T> {
 
     T decode(Event e, U s);
 
 }
+```
+The library always invokes Decoders with some information about the underlying connection life cycle. The [Event]() enum can be used to decode messages based on the state of the connection. Supported event are:
+```
+    /**
+     * This event is fired when the connection is open. This event is only fired once.
+     */
+    OPEN,
+
+    /**
+     * This event is fired when the connection gets closed. This event is only fired once.
+     */
+    CLOSE,
+
+    /**
+     * This event is fired every time a new message is received.
+     */
+    MESSAGE,
+
+    /**
+     * This event is fired every time the connection re-opened
+     */
+    REOPENED,
+
+    /**
+     * This event is fired when unexpected error happens. This event is only fired once.
+     */
+    ERROR,
+
+    /**
+     * This event is fire when the response's status is received. This event is only fired once.
+     */
+    STATUS,
+
+    /**
+     * This event is fire when the response's headers is received. This event is only fired once.
+     */
+    HEADERS,
+
+    /**
+     * This event is fire when the response's bytes are received.
+     */
+    MESSAGE_BYTES,
+
+    /**
+     * This event is fire when the connection has been established. The Transport propagated is the one that worked.
+     * This event is only fired once.
+     */
+    TRANSPORT
+```
+For example, when the connection is established, you can define a [Function]() that will be called as a result of a Decoder:
+```java
+        Client client = ClientFactory.getDefault().newClient();
+        RequestBuilder request = client.newRequestBuilder()
+                .method(Request.METHOD.GET)
+                .uri(targetUrl + "/suspend")                
+                .decoder(new Decoder<String, ConnectionOpen>() {
+                    @Override
+                    public ConnectionOpen decode(Event e, String s) {
+                        if (e.equals(Event.OPEN)) {
+                           return new ConnectionOpen(s);
+                        }
+                    }
+                })
+                .transport(Request.TRANSPORT.WEBSOCKET);
+
+        final Socket socket = client.create();
+        socket.on(Event.OPEN.name(), new Function<ConnectionOpen>() {
+            @Override
+            public void on(ConnectionOpen t) {
+                // The Connection is opened
+                socket.fire("some message");
+            }
+        })
 ```
