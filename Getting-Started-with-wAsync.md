@@ -275,6 +275,7 @@ socket.on(Event.OPEN, new Function<ConnectionOpen>() {
         socket.fire("some message");
     }
 });
+```
 To associate Function with message
 ```java
 socket.on(Event.MESSAGE, new Function<String>() {
