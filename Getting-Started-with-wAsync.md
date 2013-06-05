@@ -37,7 +37,7 @@ Next steps is to create the [Request]() object. First, you needs to obtains a [R
 ```java
 RequestBuilder requestBuilder = client.newRequestBuilder()
                 .method(Request.METHOD.GET)
-                .uri("http://127.0.0.1:8080)
+                .uri("http://127.0.0.1:8080")
                 .transport(Request.TRANSPORT.WEBSOCKET)
                 .transport(Request.TRANSPORT.STREAMING);
 ```
@@ -45,7 +45,7 @@ If you are using specific Client implementation, extra methods are available. Fo
 ```java
 RequestBuilder requestBuilder = client.newRequestBuilder()
                 .method(Request.METHOD.GET)
-                .uri("http://127.0.0.1:8080)
+                .uri("http://127.0.0.1:8080")
 **                .trackMessageLength(true)**
                 .transport(Request.TRANSPORT.WEBSOCKET)
                 .transport(Request.TRANSPORT.STREAMING);
@@ -162,7 +162,7 @@ For example, when the connection is established, you can define a [Function]() t
         Client client = ClientFactory.getDefault().newClient();
         RequestBuilder request = client.newRequestBuilder()
                 .method(Request.METHOD.GET)
-                .uri(targetUrl + "/suspend")                
+                .uri("http://127.0.0.1:8080")
                 .decoder(new Decoder<String, ConnectionOpen>() {
                     @Override
                     public ConnectionOpen decode(Event e, String s) {
