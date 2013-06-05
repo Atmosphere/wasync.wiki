@@ -307,6 +307,7 @@ socket.on(Event.MESSAGE, new Function<Message>() {
 [Top](#Top)
 #### Opening a connection
 To open a connection to your server, you just need to pass the previsouly constructed [Request]()
+
 ```java
 socket.open(request);
 ``` 
