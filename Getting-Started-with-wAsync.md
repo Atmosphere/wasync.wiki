@@ -1,8 +1,8 @@
 ### Which framework are you using?
-The wAsync library can be used with any WebSocket/Asynchronous framework like [Atmosphere](), [Node.js]() or [Vert.x]() etc. Framework. wAsync is fully asynchronous and non blocking.
+The wAsync library can be used with any WebSocket/Asynchronous framework like [Atmosphere](https://github.com/Atmosphere/atmosphere), [Node.js](http://nodejs.org) or [Vert.x](http://vertx.io/) etc. Framework. wAsync is fully asynchronous and non blocking.
 
 #### Creating the client
-The first steps is to decide which clients to use. With version 1.0, 3 clients are available:
+The first steps is to decide which [Client](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Client.html) to use. With version 1.0, three clients are available:
 * Default: Works with all frameworks, no specific framework/protocol information.
 * Atmosphere: Specific client that support the Atmosphere Protocol.
 * Serial: A client that serialize messages so the server receive messages in the order they were send by the client.
@@ -18,7 +18,7 @@ AtmosphereClient client = ClientFactory.getDefault().newClient(AtmosphereClient.
 // Serial
 SerializedClient client = ClientFactory.getDefault().newClient(SerializedClient.class);
 ```
-If your application doesn't use any framework specific configuration, it is recommended to just do:
+If your application doesn't use any framework specific configurations, it is recommended to just do:
 ```java
 // Default, works with all framework
 Client client = ClientFactory.getDefault().newClient();
@@ -32,14 +32,14 @@ Client client = ClientFactory.getDefault().newClient(SerializedClient.class);
 ```
 [Top](#Top)
 #### Function
-[Function]()s are the central piece of wAsync. Function wil be called by the library when an event or message is received by the library. Function are defined as
+[Function](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Function.html)s are the central piece of wAsync. Function wil be called by the library when an event or message is received by the library. Function are defined as
 ```java
 public interface Function<T> {
     void on(T t);
 ```
-There is two type of Function: the one associated with an Event, and the one associated with a message received from a remote server.
+There is two type of Function: the one associated with an [Event](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Event.html), and the one associated with a message received from a remote server.
 ##### Event based Function
-You can define Function for the following [Event]():
+You can define Function for the following [Event](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Event.html):
 Supported event are:
 ```java
     /**
@@ -88,7 +88,7 @@ Supported event are:
      */
     TRANSPORT
 ```
-For example, you can define a Function that will tell you which [transport]() was used:
+For example, you can define a Function that will tell you which [transport](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Request.TRANSPORT.html) was used:
 ```java
 new Function<Request.TRANSPORT>() {
     @Override
@@ -115,7 +115,7 @@ new Function<String>() {
         ...;
     }
 ```
-With the help of [Decoder]() (see section below), you can also have typed Function. For example, if a Decoder has been defined to decode String into instance of StringBuilder, a Function can be defined as:
+With the help of [Decoder](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Decoder.html) (see section below), you can also have typed Function. For example, if a Decoder has been defined to decode String into instance of StringBuilder, a Function can be defined as:
 ```java
 new Function<StringBuilder>() {
     @Override
@@ -123,11 +123,11 @@ new Function<StringBuilder>() {
         ...;
     }
 ```
-As you will see below, Function can be associated with Event, pre-defined String message and event Object by configuring your own [FunctionResolver](). 
+As you will see below, Function can be associated with Event, pre-defined String message and event Object by configuring your own [FunctionResolver](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/FunctionResolver.html). 
 [Top](#Top)
 #### Creating the Request
 ##### RequestBuilder
-Next steps is to create the [Request]() object. First, you needs to obtains a [RequestBuilder]()
+Next steps is to create the [Request](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Request.html) object. First, you needs to obtains a [RequestBuilder](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/RequestBuilder.html)
 ```java
 RequestBuilder requestBuilder = client.newRequestBuilder()
                 .method(Request.METHOD.GET)
@@ -135,19 +135,19 @@ RequestBuilder requestBuilder = client.newRequestBuilder()
                 .transport(Request.TRANSPORT.WEBSOCKET)
                 .transport(Request.TRANSPORT.STREAMING);
 ```
-If you are using specific Client implementation, extra methods are available. For example:
+If you are using specific Client implementation, extra methods are availables. For example:
 ```java
 RequestBuilder requestBuilder = client.newRequestBuilder()
                 .method(Request.METHOD.GET)
                 .uri("http://127.0.0.1:8080")
-**                .trackMessageLength(true)**
+                .trackMessageLength(true)
                 .transport(Request.TRANSPORT.WEBSOCKET)
                 .transport(Request.TRANSPORT.STREAMING);
 ```
 The above will add support for the message's length feature of the Atmosphere Protocol. 
 [Top](#Top)
 ##### Encoder
-You may want to encode messages before they are getting sent to the remote server. An [Encoder]() is defined as:
+You may want to encode messages before they are getting sent to the remote server. An [Encoder](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Encoder.html) is defined as:
 ```java
 public interface Encoder<U, T> {
     T encode(U s);
@@ -163,7 +163,7 @@ requestBuilder.encoder(
      }
 }))
 ```
-Another example is to use the [Jackson]() library for encoding object:
+Another example is to use the [Jackson](http://wiki.fasterxml.com/JacksonHome) library for encoding object:
 ```java
 requestBuilder.encoder(
   new Encoder<Message, String>() {
@@ -195,7 +195,7 @@ requestBuilder.encoder(
 ```
 [Top](#Top)
 ##### Decoder
-When the library receives a message from a remote server, it is possible to decode the received message into another object. The resulting object will be used by the library to invoke it's associated [Function](). A [Decoder]() is defined as:
+When the library receives a message from a remote server, it is possible to decode the received message into another object. The resulting object will be used by the library to invoke it's associated [Function](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Function.html). A [Decoder](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Decoder.html) is defined as:
 ```java
 public interface Decoder<U, T> {
 
@@ -203,7 +203,7 @@ public interface Decoder<U, T> {
 
 }
 ```
-The library always invokes Decoders with some information about the underlying connection life cycle. The [Event]() enum can be used to decode messages based on the state of the connection. For example, when the connection is established, you can define a [Function]() that will be called as a result of a Decoder:
+The library always invokes Decoders with some information about the underlying connection life cycle. The [Event](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Event.html) enum can be used to decode messages based on the state of the connection. For example, when the connection is established, you can define a [Function]() that will be called as a result of a Decoder:
 ```java
 Client client = ClientFactory.getDefault().newClient();
 RequestBuilder request = client.newRequestBuilder()
@@ -230,7 +230,7 @@ socket.on(Event.OPEN, new Function<ConnectionOpen>() {
 ```
 [Top](#Top)
 #### Creating the request
-Once Encoders/Decoders has been set, you can create the Request object that will be used by a [Socket]() by doing
+Once Encoders/Decoders has been set, you can create the Request object that will be used by a [Socket](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Socket.html) by doing
 ```java
 Request request = client.newRequestBuilder()
         .method(Request.METHOD.GET)
@@ -248,11 +248,11 @@ Request request = client.newRequestBuilder()
 [Top](#Top)
 ### Socket
 #### Creating the Socket
-A [Socket]() represents a connection to the server. For WebSocket, it's a single connection where for other transport, it's always two: one which is constantly connected (called the suspended connection), the other one used to push data from the client to the server. To create a Socket, just do:
+A [Socket](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Socket.html) represents a connection to the server. For WebSocket, it's a single connection where for other transport, it's always two: one which is constantly connected (called the suspended connection), the other one used to push data from the client to the server. To create a Socket, just do:
 ```java
 Socket socket = client.create();
 ```
-You can also set some [Options]() on the Socket, by doing:
+You can also set some [Options](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Options.html) on the Socket, by doing:
 ```java
 OptionsBuilder builder = client.newOptionsBuilder();
 builder.requestTimeoutInSeconds(30);
@@ -266,7 +266,7 @@ Socket socket = client.create(builder.build());
 ```
 [Top](#Top)
 #### Assigning Function to Socket
-Next step is to associate [Function]() with Event of String message. For example, to associate a Function with an Event, you just do:
+Next step is to associate [Function](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Function.html) with Event of String message. For example, to associate a Function with an Event, you just do:
 ```java
 socket.on(Event.OPEN, new Function<ConnectionOpen>() {
     @Override
@@ -306,8 +306,7 @@ socket.on(Event.MESSAGE, new Function<Message>() {
 ```
 [Top](#Top)
 #### Opening a connection
-To open a connection to your server, you just need to pass the previsouly constructed [Request]()
-
+To open a connection to your server, you just need to pass the previsouly constructed [Request](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Request.html)
 ```java
 socket.open(request);
 ``` 
@@ -319,14 +318,14 @@ socket.fire("message");
 ```
 If you have defined Encoder, you can also send Object:
 ```java
-socket.fire(new Message("Hello");
+socket.fire(new Message("Hello"));
 ```
 You can also send multiple messages by doing:
 ```java
 socket.fire(new Message("Hello").fire(new Messsage("World");
 ```
 ### Putting all together: a Chat Client
-The code below demonstrates how to write a Chat application using the Atmosphere Framework. For the server side component, see the [sample]()
+The code below demonstrates how to write a Chat application using the Atmosphere Framework. For the server side component, see the [sample](https://github.com/Atmosphere/wasync/tree/master/samples)
 ```java
         AtmosphereClient client = ClientFactory.getDefault().newClient(AtmosphereClient.class);
         RequestBuilder request = client.newRequestBuilder()
