@@ -295,11 +295,11 @@ Request request = client.newRequestBuilder()
             public Message decode(Event e, String s) {
                 return new Message(s);
             }
-        })
+        });
 
 socket.on(Event.MESSAGE, new Function<Message>() {
     @Override
-    public void on(String message t) {
+    public void on(Message message t) {
         ....
     }
 });
