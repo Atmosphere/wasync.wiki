@@ -1,1 +1,1 @@
-Welcome to the wAsync wiki!
+[Getting Started](https://github.com/Atmosphere/wasync/wiki/Getting-Started-with-wAsync)
