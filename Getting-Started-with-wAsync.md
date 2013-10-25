@@ -403,3 +403,6 @@ The code below demonstrates how to write a Chat application using the Atmosphere
         }
         socket.close();
 ```
+### Advanced TopicS
+## Sharing AHC runtime
+By default, AHC runtime is not shared between instance of Client. You can turn it on by calling [OptionsBuilder.runtimeShared](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/OptionsBuilder.html#runtimeShared(boolean))
