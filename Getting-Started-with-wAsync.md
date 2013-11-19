@@ -1,5 +1,5 @@
 ### Which framework are you using?
-The wAsync library can be used with any WebSocket/Asynchronous framework like [Atmosphere](https://github.com/Atmosphere/atmosphere), [Node.js](http://nodejs.org) or [Vert.x](http://vertx.io/) etc. Framework. wAsync is fully asynchronous and non blocking.
+The wAsync library can be used with any WebSocket/Asynchronous framework like [Atmosphere](https://github.com/Atmosphere/atmosphere), [Node.js](http://nodejs.org) or [Vert.x](http://vertx.io/), jsr 356 implementation or any existing WebSocket Server. wAsync is fully asynchronous and non blocking.
 
 #### Creating the client
 The first steps is to decide which [Client](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Client.html) to use. With version 1.0, three clients are available:
