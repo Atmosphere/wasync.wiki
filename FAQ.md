@@ -1,1 +1,1 @@
-[Configuring the underlying AHC provider]
+* [Configuring the underlying AHC provider](https://github.com/Atmosphere/wasync/wiki/Configuring-the-underlying-AHC-provider)
