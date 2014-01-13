@@ -1,1 +1,2 @@
 * [Configuring the underlying AHC provider](https://github.com/Atmosphere/wasync/wiki/Configuring-the-underlying-AHC-provider)
+* [Sending and Receiving Binary Data](https://github.com/Atmosphere/wasync/wiki/Sending-and-Receiving-Binary-Data)
