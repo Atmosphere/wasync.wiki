@@ -4,7 +4,10 @@ request = client.newRequestBuilder()
                 .method(Request.METHOD.GET)
                 **.header("Content-Type", "application/octet-stream")**
 ```
-Starting with 1.3.0, you can also set the `OptionsBuilder.binary(true)` in order to turn on binary support. 
+Starting with 1.3.0, you can also set the `OptionsBuilder.binary(true)` in order to turn on binary support
+```java
+socket = client.create(client.newOptionsBuilder().binary(true).build());
+``` 
 
 Then you can define a [Decoder](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Decoder.html) that accept `bytes`
 ```java
