@@ -1,6 +1,6 @@
-By default, the wasync's HTTP runtime, [AsyncHttpClient](https://github.com/AsyncHttpClient/async-http-client), is using the powerful Netty's framework as the HTTP processor. There might be environment where you can't use Netty. Fortunately, the AsyncHttpClient library supports two other http runtime: the GrizzlyAsyncHttpProvider.
+By default, the wasync's HTTP runtime, [AsyncHttpClient](https://github.com/AsyncHttpClient/async-http-client), uses the powerful Netty's framework as the HTTP processor. There might be environments where you can't use Netty. Fortunately, the AsyncHttpClient library supports another http runtime: the GrizzlyAsyncHttpProvider.
 
-To change provider, all you need to do is:
+To change providers, all you need to do is:
 ```java
 AsyncHttpClient client = new AsyncHttpClient(new GrizzlyAsyncHttpProvider(new AsyncHttpClientConfig.Builder().build()));
 ```
