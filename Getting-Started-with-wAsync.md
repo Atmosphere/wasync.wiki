@@ -163,7 +163,7 @@ requestBuilder.encoder(
      }
 }))
 ```
-Another example is to use the [Jackson](http://wiki.fasterxml.com/JacksonHome) library for encoding object:
+Another example is to use the [Jackson](https://github.com/FasterXML/jackson) library for encoding object:
 ```java
 requestBuilder.encoder(
   new Encoder<Message, String>() {
@@ -203,7 +203,7 @@ public interface Decoder<U, T> {
 
 }
 ```
-The library always invokes Decoders with some information about the underlying connection life cycle. The [Event](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Event.html) enum can be used to decode messages based on the state of the connection. For example, when the connection is established, you can define a [Function]() that will be called as a result of a Decoder:
+The library always invokes Decoders with some information about the underlying connection life cycle. The [Event](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Event.html) enum can be used to decode messages based on the state of the connection. For example, when the connection is established, you can define a [Function](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Function.html) that will be called as a result of a Decoder:
 ```java
 Client client = ClientFactory.getDefault().newClient();
 RequestBuilder request = client.newRequestBuilder()
