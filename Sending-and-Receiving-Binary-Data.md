@@ -4,6 +4,11 @@ request = client.newRequestBuilder()
                 .method(Request.METHOD.GET)
                 **.header("Content-Type", "application/octet-stream")**
 ```
+You must add this header 
+```
+X-Atmosphere-Binary: true
+```
+
 Starting with 1.3.0, you can also set the `OptionsBuilder.binary(true)` in order to turn on binary support
 ```java
 socket = client.create(client.newOptionsBuilder().binary(true).build());
