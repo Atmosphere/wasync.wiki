@@ -8,6 +8,7 @@ You must add this header, because Atmosphere ignore content-type
 ```
 X-Atmosphere-Binary: true
 ```
+[See Atmosphere](https://github.com/Atmosphere/atmosphere/wiki/Sending-Binary-Data-with-WebSocket)
 
 Starting with 1.3.0, you can also set the `OptionsBuilder.binary(true)` in order to turn on binary support
 ```java
