@@ -4,7 +4,7 @@ request = client.newRequestBuilder()
                 .method(Request.METHOD.GET)
                 **.header("Content-Type", "application/octet-stream")**
 ```
-You must add this header 
+You must add this header, because Atmosphere ignore content-type 
 ```
 X-Atmosphere-Binary: true
 ```
