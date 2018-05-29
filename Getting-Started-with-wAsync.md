@@ -36,6 +36,7 @@ Client client = ClientFactory.getDefault().newClient(SerializedClient.class);
 ```java
 public interface Function<T> {
     void on(T t);
+}
 ```
 There is two type of Function: the one associated with an [Event](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Event.html), and the one associated with a message received from a remote server.
 ##### Event based Function
