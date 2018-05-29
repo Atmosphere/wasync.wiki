@@ -38,13 +38,13 @@ public interface Function<T> {
     void on(T t);
 }
 ```
-There is two type of Function: the one associated with an [Event](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Event.html), and the one associated with a message received from a remote server.
+There are two types of Functions: the one associated with an [Event](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Event.html), and the one associated with a message received from a remote server.
 ##### Event based Function
-You can define Function for the following [Event](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Event.html):
+You can define Functions for the following [Event](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Event.html):
 Supported event are:
 ```java
     /**
-     * This event is fired when the connection is open. This event is only fired once.
+     * This event is fired when the connection is opened. This event is only fired once.
      */
     OPEN,
 
@@ -59,32 +59,32 @@ Supported event are:
     MESSAGE,
 
     /**
-     * This event is fired every time the connection re-opened
+     * This event is fired every time the connection is re-opened
      */
     REOPENED,
 
     /**
-     * This event is fired when unexpected error happens. This event is only fired once.
+     * This event is fired whenever unexpected error happens. This event is only fired once.
      */
     ERROR,
 
     /**
-     * This event is fire when the response's status is received. This event is only fired once.
+     * This event is fired when the response's status is received. This event is only fired once.
      */
     STATUS,
 
     /**
-     * This event is fire when the response's headers is received. This event is only fired once.
+     * This event is fired when the response's headers is received. This event is only fired once.
      */
     HEADERS,
 
     /**
-     * This event is fire when the response's bytes are received.
+     * This event is fired when the response's bytes are received.
      */
     MESSAGE_BYTES,
 
     /**
-     * This event is fire when the connection has been established. The Transport propagated is the one that worked.
+     * This event is fired when the connection has been established. The Transport propagated is the one that worked.
      * This event is only fired once.
      */
     TRANSPORT
@@ -97,7 +97,7 @@ new Function<Request.TRANSPORT>() {
         ....
     }
 ```
-Or to get notified when the connection is open
+Or to get notified when the connection is opened
 ```java
 new Function<String>() {
     @Override
@@ -108,7 +108,7 @@ new Function<String>() {
 You will see in the Socket section below how to associate an Event with a Function.
 [Top](#Top)
 ##### Message based Function
-Message based Function are used to handle the server response. If the server is sending String based message, a simple function can be defined as:
+Message based Functions are used to handle the server response. If the server is sending String based message, a simple function can be defined as:
 ```java
 new Function<String>() {
     @Override
@@ -124,11 +124,11 @@ new Function<StringBuilder>() {
         ...;
     }
 ```
-As you will see below, Function can be associated with Event, pre-defined String message and event Object by configuring your own [FunctionResolver](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/FunctionResolver.html). 
+As you will see below, Function can be associated with an Event, pre-defined String message and event Object by configuring your own [FunctionResolver](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/FunctionResolver.html). 
 [Top](#Top)
 #### Creating the Request
 ##### RequestBuilder
-Next steps is to create the [Request](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Request.html) object. First, you needs to obtains a [RequestBuilder](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/RequestBuilder.html)
+Next step is to create the [Request](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Request.html) object. First, you need to obtain a [RequestBuilder](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/RequestBuilder.html)
 ```java
 RequestBuilder requestBuilder = client.newRequestBuilder()
                 .method(Request.METHOD.GET)
@@ -136,7 +136,7 @@ RequestBuilder requestBuilder = client.newRequestBuilder()
                 .transport(Request.TRANSPORT.WEBSOCKET)
                 .transport(Request.TRANSPORT.STREAMING);
 ```
-If you are using specific Client implementation, extra methods are availables. For example:
+If you are using specific Client implementation, extra methods are available. For example:
 ```java
 RequestBuilder requestBuilder = client.newRequestBuilder()
                 .method(Request.METHOD.GET)
@@ -148,7 +148,7 @@ RequestBuilder requestBuilder = client.newRequestBuilder()
 The above will add support for the message's length feature of the Atmosphere Protocol. 
 [Top](#Top)
 ##### Encoder
-You may want to encode messages before they are getting sent to the remote server. An [Encoder](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Encoder.html) is defined as:
+You may want to encode messages before they are sent to the remote server. An [Encoder](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Encoder.html) is defined as:
 ```java
 public interface Encoder<U, T> {
     T encode(U s);
@@ -178,7 +178,7 @@ requestBuilder.encoder(
     }
 ))
 ```
-You can add more that one Encoder for different classes, and you can also chain Encoder, e.g one Encoder result will be used by another encoder:
+You can add more that one Encoder for different classes, and you can also chain Encoders, e.g one Encoder result will be used by another encoder:
 ```java
 requestBuilder.encoder(
    new Encoder<String, POJO>() {
@@ -406,4 +406,4 @@ The code below demonstrates how to write a Chat application using the Atmosphere
 ```
 ### Advanced Topics
 #### Sharing AHC runtime
-By default, AHC runtime is not shared between instance of Client. You can turn it on by calling [OptionsBuilder.runtimeShared](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/OptionsBuilder.html#runtimeShared(boolean))
+By default, AHC runtime is not shared between instances of Client. You can turn it on by calling [OptionsBuilder.runtimeShared](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/OptionsBuilder.html#runtimeShared(boolean))
