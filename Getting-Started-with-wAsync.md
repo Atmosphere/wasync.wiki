@@ -307,7 +307,7 @@ socket.on(Event.MESSAGE, new Function<Message>() {
 ```
 [Top](#Top)
 #### Opening a connection
-To open a connection to your server, you just need to pass the previsouly constructed [Request](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Request.html)
+To open a connection to your server, you just need to pass the previously constructed [Request](http://atmosphere.github.io/wasync/apidocs/org/atmosphere/wasync/Request.html)
 ```java
 socket.open(request);
 ```
